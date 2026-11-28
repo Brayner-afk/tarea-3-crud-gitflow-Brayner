@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Tarea3Crud
+{
+    class Program
+    {
+        static List<string> registros = new List<string>();
+
+        static void Main(string[] args)
+        {
+            bool salir = false;
+            while (!salir)
+            {
+                Console.WriteLine("\n--- SISTEMA CRUD - Brayner Melo ---");
+                Console.WriteLine("1. Crear registro (Pendiente)");
+                Console.WriteLine("2. Leer registros (Pendiente)");
+                Console.WriteLine("3. Actualizar registro (Pendiente)");
+                Console.WriteLine("4. Eliminar registro (Pendiente)");
+                Console.WriteLine("5. Salir");
+                Console.Write("Selecciona una opción: ");
+                
+                string opcion = Console.ReadLine();
+
+                switch (opcion)
+                {
+                    case "1":
+                        Console.WriteLine("Función Crear irá aquí.");
+                        break;
+                    case "2":
+                        Console.WriteLine("Función Leer irá aquí.");
+                        break;
+                    case "3":
+                        Console.WriteLine("Función Actualizar irá aquí.");
+                        break;
+                    case "4":
+                        Console.WriteLine("Función Eliminar irá aquí.");
+                        break;
+                    case "5":
+                        salir = true;
+                        break;
+                    default:
+                        Console.WriteLine("Opción no válida.");
+                        break;
+                }
+            }
+        }
+    }
+}
