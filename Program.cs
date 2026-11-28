@@ -15,7 +15,7 @@ namespace Tarea3Crud
                 Console.WriteLine("\n--- SISTEMA CRUD - Brayner Melo ---");
                 Console.WriteLine("1. Crear registro (Listo)");
                 Console.WriteLine("2. Leer registros (Listo)");
-                Console.WriteLine("3. Actualizar registro (Pendiente)");
+                Console.WriteLine("3. Actualizar registro (Listo)");
                 Console.WriteLine("4. Eliminar registro (Pendiente)");
                 Console.WriteLine("5. Salir");
                 Console.Write("Selecciona una opción: ");
@@ -45,7 +45,26 @@ namespace Tarea3Crud
                         }
                         break;
                     case "3":
-                        Console.WriteLine("Función Actualizar irá aquí.");
+                        Console.WriteLine("\n--- ACTUALIZAR REGISTRO ---");
+                        if (registros.Count == 0)
+                        {
+                            Console.WriteLine("No hay registros para actualizar.");
+                        }
+                        else
+                        {
+                            Console.Write("Ingresa el número de la tarea a actualizar: ");
+                            string entrada = Console.ReadLine();
+                            if (int.TryParse(entrada, out int indice) && indice > 0 && indice <= registros.Count)
+                            {
+                                Console.Write("Escribe el nuevo texto: ");
+                                registros[indice - 1] = Console.ReadLine();
+                                Console.WriteLine("¡Registro actualizado exitosamente!");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Número inválido.");
+                            }
+                        }
                         break;
                     case "4":
                         Console.WriteLine("Función Eliminar irá aquí.");
