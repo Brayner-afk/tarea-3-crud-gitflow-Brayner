@@ -16,7 +16,7 @@ namespace Tarea3Crud
                 Console.WriteLine("1. Crear registro (Listo)");
                 Console.WriteLine("2. Leer registros (Listo)");
                 Console.WriteLine("3. Actualizar registro (Listo)");
-                Console.WriteLine("4. Eliminar registro (Pendiente)");
+                Console.WriteLine("4. Eliminar registro (Listo)");
                 Console.WriteLine("5. Salir");
                 Console.Write("Selecciona una opción: ");
                 
@@ -67,7 +67,25 @@ namespace Tarea3Crud
                         }
                         break;
                     case "4":
-                        Console.WriteLine("Función Eliminar irá aquí.");
+                        Console.WriteLine("\n--- ELIMINAR REGISTRO ---");
+                        if (registros.Count == 0)
+                        {
+                            Console.WriteLine("No hay registros para eliminar.");
+                        }
+                        else
+                        {
+                            Console.Write("Ingresa el número de la tarea a eliminar: ");
+                            string entradaEliminar = Console.ReadLine();
+                            if (int.TryParse(entradaEliminar, out int indiceEliminar) && indiceEliminar > 0 && indiceEliminar <= registros.Count)
+                            {
+                                registros.RemoveAt(indiceEliminar - 1);
+                                Console.WriteLine("¡Registro eliminado exitosamente!");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Número inválido.");
+                            }
+                        }
                         break;
                     case "5":
                         salir = true;
