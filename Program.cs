@@ -13,7 +13,7 @@ namespace Tarea3Crud
             while (!salir)
             {
                 Console.WriteLine("\n--- SISTEMA CRUD - Brayner Melo ---");
-                Console.WriteLine("1. Crear registro (Pendiente)");
+                Console.WriteLine("1. Crear registro (Listo)");
                 Console.WriteLine("2. Leer registros (Pendiente)");
                 Console.WriteLine("3. Actualizar registro (Pendiente)");
                 Console.WriteLine("4. Eliminar registro (Pendiente)");
@@ -25,7 +25,10 @@ namespace Tarea3Crud
                 switch (opcion)
                 {
                     case "1":
-                        Console.WriteLine("Función Crear irá aquí.");
+                        Console.Write("Escribe la nueva tarea a registrar: ");
+                        string nuevaTarea = Console.ReadLine();
+                        registros.Add(nuevaTarea);
+                        Console.WriteLine("¡Registro creado exitosamente!");
                         break;
                     case "2":
                         Console.WriteLine("Función Leer irá aquí.");
