@@ -13,11 +13,12 @@ namespace Tarea3Crud
             while (!salir)
             {
                 Console.WriteLine("\n--- SISTEMA CRUD - Brayner Melo ---");
-                Console.WriteLine("1. Crear registro (Listo)");
-                Console.WriteLine("2. Leer registros (Listo)");
-                Console.WriteLine("3. Actualizar registro (Listo)");
-                Console.WriteLine("4. Eliminar registro (Listo)");
-                Console.WriteLine("5. Salir");
+                Console.WriteLine("1. Crear registro");
+                Console.WriteLine("2. Leer registros");
+                Console.WriteLine("3. Actualizar registro");
+                Console.WriteLine("4. Eliminar registro");
+                Console.WriteLine("5. Buscar registro (Nuevo)");
+                Console.WriteLine("6. Salir");
                 Console.Write("Selecciona una opción: ");
                 
                 string opcion = Console.ReadLine();
@@ -88,6 +89,21 @@ namespace Tarea3Crud
                         }
                         break;
                     case "5":
+                        Console.WriteLine("\n--- BUSCAR REGISTRO ---");
+                        Console.Write("Ingresa la palabra a buscar: ");
+                        string palabra = Console.ReadLine().ToLower();
+                        bool encontrado = false;
+                        for (int i = 0; i < registros.Count; i++)
+                        {
+                            if (registros[i].ToLower().Contains(palabra))
+                            {
+                                Console.WriteLine($"{i + 1}. {registros[i]}");
+                                encontrado = true;
+                            }
+                        }
+                        if (!encontrado) Console.WriteLine("No se encontraron coincidencias.");
+                        break;
+                    case "6":
                         salir = true;
                         break;
                     default:
